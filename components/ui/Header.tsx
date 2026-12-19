@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { nav, site } from "@/content/site";
+import { site } from "@/content/site";
+import { NavPills } from "./NavPills";
 import { Logo } from "./Logo";
 import { CopyEmail } from "./CopyEmail";
 
@@ -13,18 +14,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main">
-          <ul className="hidden gap-2 md:flex">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block rounded-full border border-paper/70 px-4 py-2 text-[13px] font-medium uppercase transition-colors hover:bg-paper hover:text-ink"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavPills />
         </nav>
 
         <div className="hidden sm:block">
