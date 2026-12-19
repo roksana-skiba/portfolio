@@ -103,7 +103,7 @@ export const experience = [
     years: "2024",
     role: "Webmaster",
     place: "Robotico · Gdańsk Tech startup",
-    result: { text: "Redesigned and coded roboti.co.pl from scratch" },
+    result: { text: "Rebranded and rebuilt roboti.co.pl from scratch, with 3D graphics" },
   },
   {
     years: "2023 — 2025",
