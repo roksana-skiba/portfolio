@@ -2,7 +2,15 @@
 // Every fact here comes from Roksana's material: her BA thesis (2026), the Next Verse SaaS plan,
 // her CV and what she wrote in our conversation. Don't add results that aren't in that material.
 
-export type Img = { src: string; width: number; height: number; alt: string; caption?: string };
+export type Img = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+  /** Cap the displayed width (px), e.g. for small source files. */
+  maxWidth?: number;
+};
 
 export type Block =
   | { type: "text"; paragraphs: string[] }
@@ -382,6 +390,7 @@ export const caseStudies: CaseStudy[] = [
               src: "/work/robotico/3d-skynet-studio.jpg",
               width: 642,
               height: 740,
+              maxWidth: 340,
               alt: "Studio render of the glossy black SKYNET robot arm on a grey background",
               caption: "Studio shot of SKYNET",
             },

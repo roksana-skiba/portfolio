@@ -6,7 +6,8 @@ function Figure({ image, frame = "plain" }: { image: Img; frame?: "browser" | "p
   return (
     <figure>
       <div
-        className={`overflow-hidden rounded-md border border-line bg-ink-2 ${tall ? "mx-auto max-w-[420px]" : ""}`}
+        className={`overflow-hidden rounded-md border border-line bg-ink-2 ${tall || image.maxWidth ? "mx-auto max-w-[420px]" : ""}`}
+        style={image.maxWidth ? { maxWidth: image.maxWidth } : undefined}
       >
         {frame === "browser" ? (
           <div aria-hidden className="flex gap-1.5 border-b border-line px-3 py-2.5">
@@ -20,7 +21,13 @@ function Figure({ image, frame = "plain" }: { image: Img; frame?: "browser" | "p
           alt={image.alt}
           width={image.width}
           height={image.height}
-          sizes={tall ? "420px" : "(min-width: 1024px) 66vw, 100vw"}
+          sizes={
+            image.maxWidth
+              ? `${image.maxWidth}px`
+              : tall
+                ? "420px"
+                : "(min-width: 1024px) 66vw, 100vw"
+          }
           className="h-auto w-full"
         />
       </div>
