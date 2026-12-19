@@ -14,6 +14,8 @@ export const categories: Record<CategoryKey, string> = {
 export type Project = {
   slug: string;
   title: string;
+  /** Short line under the title on /work cards. */
+  tagline: string;
   summary: string;
   categories: CategoryKey[];
   type: string;
@@ -21,6 +23,8 @@ export type Project = {
   year: string;
   image: { src: string; width: number; height: number; alt: string };
   imageBg?: string;
+  /** CSS object-position for the /work card crop. */
+  imagePosition?: string;
   links: { live?: string; github?: string };
   caseStudy: boolean;
   featured: boolean;
@@ -30,6 +34,7 @@ export const projects: Project[] = [
   {
     slug: "nextverse",
     title: "nextVerse",
+    tagline: "Every new word is the next verse",
     summary:
       "A vocabulary-learning web app, from a 40-person survey and a full rebrand to a SaaS with its own design system.",
     categories: ["ux", "full"],
@@ -43,6 +48,7 @@ export const projects: Project[] = [
       alt: "nextVerse landing page",
     },
     imageBg: "#1F3B34",
+    imagePosition: "left top",
     links: { live: "https://nextverse.pl", github: "https://github.com/roksana-skiba/nextverse" },
     caseStudy: false,
     featured: true,
@@ -50,6 +56,7 @@ export const projects: Project[] = [
   {
     slug: "robotico",
     title: "Robotico",
+    tagline: "From a sideways site to a full rebuild",
     summary:
       "Hired to fix a site that showed up sideways on phones. I audited it, then redesigned and rebuilt it from scratch.",
     categories: ["ux", "full"],
@@ -62,6 +69,7 @@ export const projects: Project[] = [
       height: 982,
       alt: "Robotico website after the redesign",
     },
+    imagePosition: "left center",
     links: { live: "https://roboti.co.pl" },
     caseStudy: false,
     featured: true,
@@ -69,6 +77,7 @@ export const projects: Project[] = [
   {
     slug: "julia-skiba",
     title: "Julia Skiba",
+    tagline: "A composer’s portfolio, built to perform",
     summary:
       "A portfolio site for a composer, from visual concept and structure to launch. I've run and maintained it since 2021.",
     categories: ["web"],
@@ -80,6 +89,7 @@ export const projects: Project[] = [
       height: 982,
       alt: "Julia Skiba composer website",
     },
+    imagePosition: "center top",
     links: { live: "https://www.juliaskiba-music.com" },
     caseStudy: false,
     featured: true,
@@ -87,6 +97,7 @@ export const projects: Project[] = [
   {
     slug: "portfolio-2026",
     title: "Portfolio 2026",
+    tagline: "Designing and building my own home online",
     summary: "Designing and building my own home online.",
     categories: ["web"],
     type: "Web design · Next.js",
@@ -106,3 +117,10 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/** Category keys in display order; categories with no projects yet show as "Soon". */
+export const categoryOrder: CategoryKey[] = ["ux", "full", "web", "ebook", "documentary"];
+
+export function isCategoryKey(value: string | null): value is CategoryKey {
+  return value !== null && value in categories;
+}
