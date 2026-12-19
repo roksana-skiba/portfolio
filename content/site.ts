@@ -12,8 +12,8 @@ export const site = {
   description:
     "Roksana Skiba designs and codes websites and web apps, from the first Figma frame to performance, indexing and traffic after launch.",
   links: {
-    // TODO(Roksana): paste the real LinkedIn URL and the CV file.
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/roksana-skiba-093666334",
+    // CV download is off on purpose: the CV contains a phone number. Empty = button hidden.
     github: "https://github.com/roksana-skiba",
     cv: "",
   },
@@ -110,6 +110,12 @@ export const experience = [
     role: "English Teacher",
     place: "Tutore · Easy2Learn",
     result: { text: "Taught learners aged 6–45; the idea behind nextVerse" },
+  },
+  {
+    years: "2021 — now",
+    role: "Web Designer + Site Administrator",
+    place: "Julia Skiba Music · composer's website",
+    result: { text: "Designed and launched the site; I run and maintain it" },
   },
   {
     years: "2023 — 2026",
