@@ -25,6 +25,8 @@ export type Project = {
   imageBg?: string;
   /** CSS object-position for the /work card crop. */
   imagePosition?: string;
+  /** "contain" shows the whole image (on imageBg) instead of cropping it. */
+  imageFit?: "cover" | "contain";
   links: { live?: string; github?: string };
   caseStudy: boolean;
   featured: boolean;
@@ -110,6 +112,7 @@ export const projects: Project[] = [
       alt: "Portfolio cover: PORTFOLIO, Roksana Skiba, UX/UI design and web development",
     },
     imageBg: "#F3F2EE",
+    imageFit: "contain",
     links: { github: "https://github.com/roksana-skiba/portfolio" },
     caseStudy: false,
     featured: false,

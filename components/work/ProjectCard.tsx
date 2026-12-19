@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
       <div
-        className="relative aspect-[532/344] overflow-hidden rounded-[4px] bg-[#1a1a1a]"
+        className="relative aspect-[954/491] overflow-hidden rounded-[4px] bg-[#1a1a1a]"
         style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
       >
         <Image
@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: Project }) {
           alt={project.image.alt}
           fill
           sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03]"
+          className={`${project.imageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03]`}
           style={{ objectPosition: project.imagePosition ?? "center" }}
         />
       </div>

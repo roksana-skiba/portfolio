@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { FooterWordmark } from "./FooterWordmark";
 
 const linkClass = "hover:text-accent";
 
@@ -61,12 +62,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <p
-          aria-hidden
-          className="mt-14 display text-[clamp(3.5rem,15.15vw,13.6rem)] leading-[0.81] tracking-[-0.01em] whitespace-nowrap"
-        >
-          {site.name}
-        </p>
+        <FooterWordmark />
       </div>
     </footer>
   );
