@@ -61,6 +61,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
@@ -145,4 +146,41 @@
     opacity: 0.45;
     pointer-events: none;
   }
+}
+
+/* ---------- Hero sizing: fits the viewport by width AND height ----------
+   Headline scales with the narrower of width/height; the laptop takes the
+   height that is left (laptop height ≈ 0.547 × width + 31px). */
+.hero {
+  --hero-pt: clamp(5.25rem, 11svh, 6.5rem);
+  --hero-gap: clamp(0.75rem, 3svh, 2.6rem);
+  --hero-pb: clamp(1.25rem, 4svh, 2.5rem);
+  --hero-fs: clamp(2.5rem, min(11.25vw, 15svh), 10.125rem);
+  padding-top: var(--hero-pt);
+  padding-bottom: var(--hero-pb);
+}
+@media (min-aspect-ratio: 1/1) {
+  .hero {
+    min-height: 100svh;
+  }
+}
+.hero-title {
+  font-size: var(--hero-fs);
+}
+.hero-laptop {
+  margin-top: var(--hero-gap);
+  width: min(
+    800px,
+    100%,
+    max(
+      260px,
+      calc(
+        (
+            100svh - var(--hero-pt) - var(--hero-gap) - var(--hero-pb) - 1.826 * var(--hero-fs) -
+              31px
+          ) /
+          0.547
+      )
+    )
+  );
 }

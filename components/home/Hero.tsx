@@ -5,17 +5,14 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden px-gutter pt-[clamp(6.5rem,7vw,6.2rem)] pb-12 lg:pb-8"
+      className="hero relative flex flex-col overflow-hidden px-gutter"
     >
       <div
         aria-hidden
         className="absolute inset-0 bg-[url(/textures/topo.svg)] bg-cover bg-center opacity-[0.13]"
       />
 
-      <h1
-        id="hero-title"
-        className="relative z-[1] text-center display text-[clamp(2.5rem,11.25vw,10.125rem)] leading-[0.913]"
-      >
+      <h1 id="hero-title" className="hero-title relative z-[1] text-center display leading-[0.913]">
         <span className="block anim-up [animation-delay:150ms]">I design it.</span>
         <span className="block anim-up [animation-delay:300ms]">
           Then I build it<span className="text-accent">.</span>
@@ -24,7 +21,7 @@ export function Hero() {
 
       <figure
         aria-label="Laptop showing my portfolio cover"
-        className="relative z-[2] mx-auto mt-[clamp(1.5rem,2.3vw,2.6rem)] flex w-full max-w-[800px] anim-up flex-col items-center [animation-delay:600ms]"
+        className="hero-laptop relative z-[2] mx-auto flex anim-up flex-col items-center [animation-delay:600ms]"
       >
         <div className="w-[87.5%] anim-lid rounded-t-[clamp(12px,2.75vw,22px)] bg-[#4a4a4d] px-[3px] pt-[3px]">
           <div className="relative rounded-t-[clamp(10px,2.4vw,19px)] bg-[#151517] px-[clamp(7px,1.75vw,14px)] pt-[clamp(7px,1.75vw,14px)] pb-[clamp(9px,2.25vw,18px)]">
