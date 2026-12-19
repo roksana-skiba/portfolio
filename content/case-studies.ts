@@ -257,9 +257,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "robotico",
     eyebrow: "Case study · 2024",
     intro:
-      "Robotico, a robotics startup from Gdańsk Tech, hired me to fix one bug: their website showed up sideways on phones. I fixed it, they asked me to improve the whole site, and after reading the code I rebuilt it from scratch.",
+      "Robotico, a robotics startup from Gdańsk Tech, asked me to fix one bug: their website showed up sideways on phones. After the fix they offered me a collaboration, and I used it to rebrand the company and build the site again from scratch, with a large set of 3D graphics made in Blender.",
     meta: [
-      { label: "Role", value: "Webmaster: audit, redesign, development, 3D renders, server" },
+      { label: "Role", value: "Rebrand, web design and development, 3D graphics, server" },
       { label: "Timeline", value: "08.2024 — 11.2024" },
       { label: "Stack", value: "HTML, CSS, JavaScript, PHP, Blender" },
       { label: "Live", value: "roboti.co.pl" },
@@ -272,7 +272,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "text",
             paragraphs: [
-              "On a phone the whole page was turned 90 degrees. The cause was one class in the stylesheet that rotated the layout to force a landscape view.",
+              "On a phone the whole page was turned 90 degrees. The cause was one class in the stylesheet that rotated the layout to force a landscape view. Removing it fixed the problem.",
             ],
           },
           {
@@ -294,26 +294,19 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        id: "decision",
-        title: "Fix or rebuild",
+        id: "rebrand",
+        title: "From a fix to a rebrand",
         blocks: [
           {
             type: "text",
             paragraphs: [
-              "Removing the class fixed the rotation, and the team asked me to improve the rest of the site. After reading the code I decided it was better to write the site again from scratch than to keep patching it.",
+              "After the fix Robotico offered me a collaboration. During it I developed a complete rebrand for the company and, instead of patching the old site, started the website again from scratch.",
             ],
           },
-        ],
-      },
-      {
-        id: "redesign",
-        title: "The new site",
-        blocks: [
           {
             type: "list",
             items: [
-              "A new visual design for the whole site",
-              "3D renders of the robots, made in Blender",
+              "A new visual identity for the whole site",
               "Hand-written HTML, CSS and JavaScript, with PHP on the server",
               "Server and hosting administration",
             ],
@@ -329,6 +322,18 @@ export const caseStudies: CaseStudy[] = [
               caption: "Before and after",
             },
           },
+        ],
+      },
+      {
+        id: "3d",
+        title: "3D graphics",
+        blocks: [
+          {
+            type: "text",
+            paragraphs: [
+              "A large part of the work was 3D: I made many renders of the robots in Blender, and they are used across the new site.",
+            ],
+          },
           {
             type: "image",
             frame: "browser",
@@ -336,7 +341,7 @@ export const caseStudies: CaseStudy[] = [
               src: "/work/robotico/after-homepage.jpg",
               width: 1066,
               height: 2047,
-              alt: "The redesigned Robotico homepage, full length",
+              alt: "The redesigned Robotico homepage, full length, with 3D robot renders",
               caption: "The redesigned homepage",
             },
           },

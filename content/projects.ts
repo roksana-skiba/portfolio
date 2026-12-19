@@ -58,9 +58,9 @@ export const projects: Project[] = [
     title: "Robotico",
     tagline: "From a sideways site to a full rebuild",
     summary:
-      "Hired to fix a site that showed up sideways on phones. I audited it, then redesigned and rebuilt it from scratch.",
+      "I fixed a site that showed up sideways on phones. Then they offered me a collaboration: I rebranded the company, rebuilt the site from scratch and made the 3D graphics in Blender.",
     categories: ["ux", "full"],
-    type: "UX/UI redesign · Web development",
+    type: "Rebrand · Web development · 3D graphics",
     stack: "HTML · CSS · JS · PHP · Blender",
     year: "2024",
     image: {
