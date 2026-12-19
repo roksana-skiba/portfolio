@@ -322,18 +322,6 @@ export const caseStudies: CaseStudy[] = [
               caption: "Before and after",
             },
           },
-        ],
-      },
-      {
-        id: "3d",
-        title: "3D graphics",
-        blocks: [
-          {
-            type: "text",
-            paragraphs: [
-              "A large part of the work was 3D: I made many renders of the robots in Blender, and they are used across the new site.",
-            ],
-          },
           {
             type: "image",
             frame: "browser",
@@ -343,6 +331,59 @@ export const caseStudies: CaseStudy[] = [
               height: 2047,
               alt: "The redesigned Robotico homepage, full length, with 3D robot renders",
               caption: "The redesigned homepage",
+            },
+          },
+        ],
+      },
+      {
+        id: "3d",
+        title: "3D graphics",
+        blocks: [
+          {
+            type: "text",
+            paragraphs: [
+              "A large part of the work was 3D: I made many renders of Robotico’s two robot arms, the black SKYNET and the white SKYWORKER, in Blender, and they are used across the new site.",
+            ],
+          },
+          {
+            type: "image",
+            frame: "plain",
+            image: {
+              src: "/work/robotico/3d-museum.jpg",
+              width: 2560,
+              height: 1440,
+              alt: "Black SKYNET robot arm in a concrete hall with long diagonal shadows",
+              caption: "SKYNET in a concrete hall: the render used as the website hero",
+            },
+          },
+          {
+            type: "gallery",
+            images: [
+              {
+                src: "/work/robotico/3d-hall.jpg",
+                width: 2560,
+                height: 1440,
+                alt: "White SKYWORKER and black SKYNET robot arms side by side in a concrete hall",
+                caption: "SKYWORKER and SKYNET, side by side",
+              },
+              {
+                src: "/work/robotico/3d-wasteland.jpg",
+                width: 1920,
+                height: 1080,
+                alt: "White and black robot arms standing in a sunlit desert",
+                caption: "The same pair outdoors, in hard daylight",
+              },
+            ],
+          },
+          {
+            type: "image",
+            frame: "plain",
+            image: {
+              src: "/work/robotico/3d-skynet-studio.jpg",
+              width: 642,
+              height: 740,
+              alt: "Studio render of the glossy black SKYNET robot arm on a grey background",
+              caption: "Studio shot of SKYNET",
             },
           },
         ],
