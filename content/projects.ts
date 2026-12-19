@@ -74,14 +74,13 @@ export const projects: Project[] = [
     categories: ["web"],
     type: "Web design · WordPress · Site administration",
     year: "2021 — now",
-    // TODO(Roksana): add the live URL of the Julia Skiba Music site.
     image: {
       src: "/work/julia-skiba.jpg",
       width: 1897,
       height: 982,
       alt: "Julia Skiba composer website",
     },
-    links: {},
+    links: { live: "https://www.juliaskiba-music.com" },
     caseStudy: false,
     featured: true,
   },

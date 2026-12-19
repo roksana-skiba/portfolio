@@ -112,6 +112,12 @@ export const experience = [
     result: { text: "Taught learners aged 6–45; the idea behind nextVerse" },
   },
   {
+    years: "2021 — now",
+    role: "Web Designer + Site Administrator",
+    place: "Julia Skiba Music · composer's website",
+    result: { text: "Designed and launched the site; I run and maintain it" },
+  },
+  {
     years: "2023 — 2026",
     role: "BA, Electronic Information Processing",
     place: "Jagiellonian University",
