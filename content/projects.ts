@@ -50,7 +50,7 @@ export const projects: Project[] = [
     imageBg: "#1F3B34",
     imagePosition: "left top",
     links: { live: "https://nextverse.pl", github: "https://github.com/roksana-skiba/nextverse" },
-    caseStudy: false,
+    caseStudy: true,
     featured: true,
   },
   {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     },
     imagePosition: "left center",
     links: { live: "https://roboti.co.pl" },
-    caseStudy: false,
+    caseStudy: true,
     featured: true,
   },
   {
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     },
     imagePosition: "center top",
     links: { live: "https://www.juliaskiba-music.com" },
-    caseStudy: false,
+    caseStudy: true,
     featured: true,
   },
   {
