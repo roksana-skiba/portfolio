@@ -13,7 +13,7 @@ export const site = {
     "Roksana Skiba designs and codes websites and web apps, from the first Figma frame to performance, indexing and traffic after launch.",
   links: {
     linkedin: "https://www.linkedin.com/in/roksana-skiba-093666334",
-    // TODO(Roksana): add the CV file to public/ and put its path here.
+    // CV download is off on purpose: the CV contains a phone number. Empty = button hidden.
     github: "https://github.com/roksana-skiba",
     cv: "",
   },
