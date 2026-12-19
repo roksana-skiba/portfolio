@@ -12,8 +12,8 @@ export const site = {
   description:
     "Roksana Skiba designs and codes websites and web apps, from the first Figma frame to performance, indexing and traffic after launch.",
   links: {
-    // TODO(Roksana): paste the real LinkedIn URL and the CV file.
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/roksana-skiba-093666334",
+    // TODO(Roksana): add the CV file to public/ and put its path here.
     github: "https://github.com/roksana-skiba",
     cv: "",
   },

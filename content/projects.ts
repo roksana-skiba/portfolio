@@ -43,8 +43,7 @@ export const projects: Project[] = [
       alt: "nextVerse landing page",
     },
     imageBg: "#1F3B34",
-    // TODO(Roksana): confirm that the public nextVerse repo is "lexis".
-    links: { live: "https://nextverse.pl", github: "https://github.com/roksana-skiba/lexis" },
+    links: { live: "https://nextverse.pl", github: "https://github.com/roksana-skiba/nextverse" },
     caseStudy: false,
     featured: true,
   },
@@ -58,9 +57,9 @@ export const projects: Project[] = [
     stack: "HTML · CSS · JS · PHP · Blender",
     year: "2024",
     image: {
-      src: "/work/robotico.png",
-      width: 569,
-      height: 295,
+      src: "/work/robotico.jpg",
+      width: 1896,
+      height: 982,
       alt: "Robotico website after the redesign",
     },
     links: { live: "https://roboti.co.pl" },
@@ -71,15 +70,15 @@ export const projects: Project[] = [
     slug: "julia-skiba",
     title: "Julia Skiba",
     summary:
-      "A portfolio site for a composer, from visual concept and structure to performance tuning and launch.",
+      "A portfolio site for a composer, from visual concept and structure to launch. I've run and maintained it since 2021.",
     categories: ["web"],
-    type: "Web design · WordPress",
-    // TODO(Roksana): add the year and the live URL.
-    year: "[YEAR]",
+    type: "Web design · WordPress · Site administration",
+    year: "2021 — now",
+    // TODO(Roksana): add the live URL of the Julia Skiba Music site.
     image: {
-      src: "/work/julia-skiba.png",
-      width: 570,
-      height: 295,
+      src: "/work/julia-skiba.jpg",
+      width: 1897,
+      height: 982,
       alt: "Julia Skiba composer website",
     },
     links: {},
