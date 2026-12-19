@@ -39,6 +39,15 @@
     color: var(--color-ink);
   }
 
+  :root {
+    --spacing-gutter: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --spacing-gutter: 2.5rem;
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
@@ -70,4 +79,70 @@
   text-transform: uppercase;
   line-height: 0.92;
   letter-spacing: 0.005em;
+}
+
+/* ---------- Motion (all switched off by prefers-reduced-motion above) ---------- */
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+@keyframes lid {
+  from {
+    transform: perspective(1600px) rotateX(-84deg);
+  }
+}
+@keyframes screen-off {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes tick-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@utility anim-up {
+  animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@utility anim-lid {
+  transform-origin: 50% 100%;
+  animation: lid 1.2s cubic-bezier(0.3, 0.7, 0.2, 1) 1s both;
+}
+@utility anim-screen-off {
+  animation: screen-off 0.6s ease 2s both;
+}
+@utility anim-tick {
+  animation: tick 70s linear infinite;
+}
+@utility anim-tick-reverse {
+  animation: tick-reverse 70s linear infinite;
+}
+
+@utility marquee-fade {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Paper grain on the film-strip frames */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(/textures/grain.png) repeat;
+    background-size: 220px 220px;
+    mix-blend-mode: multiply;
+    opacity: 0.45;
+    pointer-events: none;
+  }
 }
