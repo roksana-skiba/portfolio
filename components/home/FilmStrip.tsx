@@ -88,11 +88,11 @@ export function FilmStrip() {
           <Perforations id="perf-top" />
 
           <div className="grid gap-[18px] px-6 py-0.5 lg:grid-cols-[4fr_5fr_5fr]">
-            {/* 01 — silhouette (Roksana's photo, processed as a black silhouette, comes later) */}
+            {/* 01 — portrait: Roksana's vector portrait, bottom-aligned so its cut edges sit on the card edges */}
             <div
               role="img"
-              aria-label="Portrait of Roksana Skiba as a black silhouette"
-              className="grain relative min-h-[420px] overflow-hidden rounded-[3px] bg-[#e3dccd] bg-[url(/about/silhouette.svg)] bg-[length:86%_auto] bg-bottom bg-no-repeat lg:h-[580px]"
+              aria-label="Portrait of Roksana Skiba in headphones, a posterized vector illustration"
+              className="grain relative aspect-[3/4] overflow-hidden rounded-[3px] bg-[#e3dccd] bg-[url(/about/portrait.svg)] bg-[length:100%_auto] bg-bottom bg-no-repeat lg:aspect-auto lg:h-[580px]"
             />
 
             {/* 02 — about */}
