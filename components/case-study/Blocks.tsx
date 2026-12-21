@@ -36,6 +36,64 @@ function Figure({ image, frame = "plain" }: { image: Img; frame?: "browser" | "p
   );
 }
 
+/** CSS iPhone frame: status bar, then the whole screenshot (contained, on black) in a 9:19.5 screen. */
+function Phone({ image }: { image: Img }) {
+  return (
+    <figure className="mx-auto w-full max-w-[300px]">
+      <div className="relative rounded-[48px] bg-[#1c1c1e] p-[11px] shadow-[0_0_0_1px_#3a3a3c,0_30px_60px_-20px_rgba(0,0,0,0.8)]">
+        <span
+          aria-hidden
+          className="absolute top-[120px] -left-[3px] h-8 w-[3px] rounded-l bg-[#2c2c2e]"
+        />
+        <span
+          aria-hidden
+          className="absolute top-[168px] -left-[3px] h-14 w-[3px] rounded-l bg-[#2c2c2e]"
+        />
+        <span
+          aria-hidden
+          className="absolute top-[236px] -left-[3px] h-14 w-[3px] rounded-l bg-[#2c2c2e]"
+        />
+        <span
+          aria-hidden
+          className="absolute top-[180px] -right-[3px] h-20 w-[3px] rounded-r bg-[#2c2c2e]"
+        />
+        <div className="relative flex aspect-[9/19.5] flex-col overflow-hidden rounded-[38px] bg-black">
+          <div
+            aria-hidden
+            className="relative flex h-[46px] shrink-0 items-center justify-between px-7 pt-1 text-[13px] font-semibold text-white"
+          >
+            <span>9:41</span>
+            <span className="absolute top-[10px] left-1/2 h-[26px] w-[34%] -translate-x-1/2 rounded-full bg-black ring-1 ring-[#1a1a1a]" />
+            <span className="flex items-center gap-1">
+              <span className="flex items-end gap-[2px]">
+                <span className="h-[4px] w-[3px] rounded-[1px] bg-white" />
+                <span className="h-[6px] w-[3px] rounded-[1px] bg-white" />
+                <span className="h-[8px] w-[3px] rounded-[1px] bg-white" />
+                <span className="h-[10px] w-[3px] rounded-[1px] bg-white" />
+              </span>
+              <span className="ml-1 h-[11px] w-[22px] rounded-[3px] border border-white/50 p-[1.5px]">
+                <span className="block h-full w-[75%] rounded-[1px] bg-white" />
+              </span>
+            </span>
+          </div>
+          <div className="relative flex-1">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="280px"
+              className="object-contain object-top"
+            />
+          </div>
+        </div>
+      </div>
+      {image.caption ? (
+        <figcaption className="mt-4 text-center label">{image.caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 export function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "text":
@@ -120,6 +178,9 @@ export function BlockView({ block }: { block: Block }) {
           ))}
         </div>
       );
+
+    case "phone":
+      return <Phone image={block.image} />;
 
     case "code":
       return (

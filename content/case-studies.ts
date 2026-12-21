@@ -19,6 +19,7 @@ export type Block =
   | { type: "table"; head: [string, string]; rows: [string, string][] }
   | { type: "image"; image: Img; frame?: "browser" | "plain" }
   | { type: "gallery"; images: Img[] }
+  | { type: "phone"; image: Img }
   | { type: "code"; label: string; code: string }
   | { type: "swatches"; items: { hex: string; name: string; note: string }[] }
   | { type: "cards"; items: { title: string; lines: string[] }[] }
@@ -289,13 +290,12 @@ export const caseStudies: CaseStudy[] = [
             code: ".force-landscape {\n  transform: rotate(-90deg);\n}",
           },
           {
-            type: "image",
-            frame: "plain",
+            type: "phone",
             image: {
-              src: "/work/robotico/before-mobile.jpg",
-              width: 390,
-              height: 862,
-              alt: "The old Robotico site on a phone, rotated sideways",
+              src: "/work/robotico/mobile-before.jpg",
+              width: 406,
+              height: 917,
+              alt: "The old Robotico site on a phone: the whole page is turned sideways, with the SKYNET headline running from bottom to top",
               caption: "Before: the mobile view, rotated",
             },
           },
@@ -331,14 +331,13 @@ export const caseStudies: CaseStudy[] = [
             },
           },
           {
-            type: "image",
-            frame: "browser",
+            type: "phone",
             image: {
-              src: "/work/robotico/after-homepage.jpg",
-              width: 1066,
-              height: 2047,
-              alt: "The redesigned Robotico homepage, full length, with 3D robot renders",
-              caption: "The redesigned homepage",
+              src: "/work/robotico/mobile-after.jpg",
+              width: 400,
+              height: 800,
+              alt: "The new Robotico site on a phone: SKYNET headline above the black robot arm render in a concrete hall",
+              caption: "After: the new mobile homepage",
             },
           },
         ],
