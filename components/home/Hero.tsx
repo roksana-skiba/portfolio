@@ -29,10 +29,10 @@ export function Hero() {
               aria-hidden
               className="absolute top-[clamp(2px,0.6vw,5px)] left-1/2 size-[5px] -translate-x-1/2 rounded-full bg-[#2e2e31]"
             />
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#ece6da]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#141311]">
               <Image
-                src="/work/portfolio-cover.png"
-                alt="Portfolio cover on grainy cream paper: Roksana Skiba, PORTFOLIO, 2026, UX/UI designer and web developer, selected work 2024 to 2026"
+                src="/work/portfolio-cover.jpg"
+                alt="Portfolio cover on dark, grainy film with a warm light leak in the corner: Roksana Skiba, PORTFOLIO, 2026, UX/UI designer and web developer, selected work 2024 to 2026"
                 fill
                 sizes="(min-width: 900px) 672px, 80vw"
                 loading="eager"
