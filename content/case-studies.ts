@@ -271,7 +271,6 @@ export const caseStudies: CaseStudy[] = [
       { label: "Role", value: "Rebrand, web design and development, 3D graphics, server" },
       { label: "Timeline", value: "08.2024 — 11.2024" },
       { label: "Stack", value: "HTML, CSS, JavaScript, PHP, Blender" },
-      { label: "Live", value: "roboti.co.pl" },
     ],
     sections: [
       {
