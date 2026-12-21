@@ -52,7 +52,7 @@ function Edge({ children, className = "" }: { children: ReactNode; className?: s
 function MonoLabel({ children, accent }: { children: ReactNode; accent?: boolean }) {
   return (
     <div
-      className={`font-mono text-[11px] tracking-[0.08em] uppercase ${accent ? "text-accent-deep" : "text-[#6b655b]"}`}
+      className={`font-mono text-[11px] tracking-[0.08em] uppercase ${accent ? "text-accent" : "text-muted"}`}
     >
       {children}
     </div>
@@ -60,7 +60,7 @@ function MonoLabel({ children, accent }: { children: ReactNode; accent?: boolean
 }
 
 const frame =
-  "grain relative overflow-hidden rounded-[3px] bg-cream text-[#1a1714] lg:h-[580px] flex flex-col p-6 md:p-8";
+  "film-frame relative overflow-hidden rounded-[3px] text-paper lg:h-[580px] flex flex-col p-6 md:p-8";
 
 export function FilmStrip() {
   return (
@@ -88,20 +88,22 @@ export function FilmStrip() {
           <Perforations id="perf-top" />
 
           <div className="grid gap-[18px] px-6 py-0.5 lg:grid-cols-[4fr_5fr_5fr]">
-            {/* 01 — portrait: Roksana's vector portrait, bottom-aligned so its cut edges sit on the card edges */}
-            <div
-              role="img"
-              aria-label="Portrait of Roksana Skiba in headphones, a posterized vector illustration"
-              className="grain relative aspect-[3/4] overflow-hidden rounded-[3px] bg-[#e3dccd] bg-[url(/about/portrait.svg)] bg-[length:100%_auto] bg-bottom bg-no-repeat lg:aspect-auto lg:h-[580px]"
-            />
+            {/* 01 — portrait: Roksana's vector portrait, bottom-aligned so its cut edges sit on the frame edges */}
+            <div className="film-frame relative aspect-[3/4] overflow-hidden rounded-[3px] [--dust-pos:-120px_-80px] lg:aspect-auto lg:h-[580px]">
+              <div
+                role="img"
+                aria-label="Portrait of Roksana Skiba in headphones, a posterized vector illustration"
+                className="absolute inset-0 bg-[url(/about/portrait.svg)] bg-[length:100%_auto] bg-bottom bg-no-repeat"
+              />
+            </div>
 
             {/* 02 — about */}
-            <div className={frame}>
+            <div className={`${frame} [--dust-pos:-560px_-420px]`}>
               <div className="flex justify-between">
                 <MonoLabel>02 — About</MonoLabel>
                 <MonoLabel>Cracow, PL</MonoLabel>
               </div>
-              <h3 className="mt-7 display text-[clamp(4.5rem,7.8vw,7rem)] leading-[0.875] text-accent-deep">
+              <h3 className="mt-7 display text-[clamp(4.5rem,7.8vw,7rem)] leading-[0.875] text-accent">
                 About
                 <br />
                 me
@@ -111,7 +113,7 @@ export function FilmStrip() {
               </p>
               <dl className="mt-10 grid grid-cols-2 gap-x-6 lg:mt-auto">
                 {about.facts.map((fact) => (
-                  <div key={fact.label} className="border-t border-[#cfc7b8] pt-2.5 pb-3.5">
+                  <div key={fact.label} className="border-t border-white/15 pt-2.5 pb-3.5">
                     <dt>
                       <MonoLabel>{fact.label}</MonoLabel>
                     </dt>
@@ -122,7 +124,7 @@ export function FilmStrip() {
             </div>
 
             {/* 03 — details */}
-            <div className={frame}>
+            <div className={`${frame} [--dust-pos:-820px_-760px]`}>
               <div className="flex justify-between">
                 <MonoLabel>03 — Details</MonoLabel>
                 <MonoLabel>Portfolio {site.copyrightYear}</MonoLabel>
@@ -135,9 +137,9 @@ export function FilmStrip() {
               </p>
               <div className="mt-6">
                 <MonoLabel>Overview</MonoLabel>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#2e2a25]">{about.overview}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#c9c6bf]">{about.overview}</p>
               </div>
-              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-[#cfc7b8] pt-3 lg:mt-auto">
+              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-3 lg:mt-auto">
                 <div>
                   <MonoLabel>What I do</MonoLabel>
                   <ul className="mt-1.5 text-sm leading-[1.7]">

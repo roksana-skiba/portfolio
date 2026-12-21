@@ -134,19 +134,31 @@
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Paper grain on the film-strip frames */
-@utility grain {
+/* Dark film frames (About): base tone, faint mottling and vignette, dust and hair
+   scratches (one 1400px sheet, shifted per frame with --dust-pos), light grain on top */
+@utility film-frame {
+  background-color: #1f1e1c;
+  background-image:
+    url(/textures/film-dust.png),
+    radial-gradient(120% 80% at 25% 15%, rgb(255 255 255 / 0.045), transparent 60%),
+    radial-gradient(140% 120% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.38));
+  background-size:
+    1400px 1400px,
+    100% 100%,
+    100% 100%;
+  background-position: var(--dust-pos, 0 0), center, center;
+  background-repeat: no-repeat;
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: url(/textures/grain.png) repeat;
-    background-size: 220px 220px;
-    mix-blend-mode: multiply;
-    opacity: 0.45;
     pointer-events: none;
+    background: url(/textures/grain-light.png) repeat;
+    background-size: 256px 256px;
+    opacity: 0.55;
   }
 }
+
 
 /* ---------- Hero sizing: fits the viewport by width AND height ----------
    Headline scales with the narrower of width/height; the laptop takes the
