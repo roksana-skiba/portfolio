@@ -72,7 +72,9 @@ export const projects: Project[] = [
       alt: "Robotico website after the redesign",
     },
     imagePosition: "left center",
-    links: { live: "https://roboti.co.pl" },
+    // roboti.co.pl is suspended at its host (Dec 2026). Restore when it is back:
+    // links: { live: "https://roboti.co.pl" },
+    links: {},
     caseStudy: true,
     featured: true,
   },
