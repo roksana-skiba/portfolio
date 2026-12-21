@@ -88,12 +88,12 @@ export function FilmStrip() {
           <Perforations id="perf-top" />
 
           <div className="grid gap-[18px] px-6 py-0.5 lg:grid-cols-[4fr_5fr_5fr]">
-            {/* 01 — portrait: Roksana's vector portrait, bottom-aligned so its cut edges sit on the frame edges */}
+            {/* 01 — portrait: Roksana's posterized portrait (toned down to sit with the film frames), cropped from the bottom */}
             <div className="film-frame relative aspect-[3/4] overflow-hidden rounded-[3px] [--dust-pos:-120px_-80px] lg:aspect-auto lg:h-[580px]">
               <div
                 role="img"
-                aria-label="Portrait of Roksana Skiba in headphones, a posterized vector illustration"
-                className="absolute inset-0 bg-[url(/about/portrait.svg)] bg-[length:100%_auto] bg-bottom bg-no-repeat"
+                aria-label="Posterized portrait of Roksana Skiba in headphones, against a cloudy sky and a green hill"
+                className="absolute inset-0 bg-[url(/about/portrait.webp)] bg-cover bg-bottom bg-no-repeat"
               />
             </div>
 
