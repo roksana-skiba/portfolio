@@ -60,7 +60,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Next Verse", value: "Frontend on Cloudflare, Supabase" },
     ],
     status:
-      "In progress. The landing page is live at nextverse.pl; the sign-in panel comes next. Paid plans (Stripe) are planned and not live yet.",
+      "In progress. Live at nextverse.pl: the landing page, sign-up, sign-in and the user panel. Paid plans (Stripe) are planned and not live yet.",
     sections: [
       {
         id: "problem",
@@ -297,7 +297,8 @@ export const caseStudies: CaseStudy[] = [
             type: "list",
             items: [
               "Moving from the university server to Cloudflare (frontend) and Supabase, which replaces PHP and MySQL",
-              "Next: the sign-in panel, then progress stored on the server as the single source of truth",
+              "Live: sign-up, sign-in and the user panel",
+              "Next: progress stored on the server as the single source of truth",
               "Planned: a Pro plan with Stripe, UK/US pronunciation, exam word sets and spaced repetition",
             ],
           },
