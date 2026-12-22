@@ -26,14 +26,6 @@ export type Block =
   | { type: "note"; text: string }
   | { type: "link"; label: string; href: string; note?: string }
   | {
-      type: "flow";
-      title: string;
-      tag?: string;
-      steps: { label: string; detail?: string }[];
-      /** A return path drawn under the steps, e.g. mistakes going back to review. */
-      loop?: { from: number[]; to: number; label: string };
-    }
-  | {
       type: "wireframes";
       items: {
         screen: "flashcard" | "quiz" | "dashboard";
@@ -42,27 +34,7 @@ export type Block =
         decision: string;
       }[];
       caption: string;
-    }
-  | {
-      type: "compare";
-      title: string;
-      before: Img;
-      after: Img;
-      /** Numbered markers, x/y in % of the image. */
-      pins: { n: number; on: "before" | "after"; x: number; y: number }[];
-      notes: string[];
-    }
-  | {
-      type: "tokens";
-      rows: { token: string; light: [string, string]; dark: [string, string] }[];
-    }
-  | { type: "ramp"; items: { name: string; hex: string; label: string }[]; note: string }
-  | {
-      type: "typescale";
-      rows: { token: string; size: string; sample: string; mono?: boolean; weight?: number }[];
-    }
-  | { type: "spacing"; space: number[]; radii: { name: string; px: number }[]; motion: string[] }
-  | { type: "nvComponents" };
+    };
 
 export type Section = { id: string; title: string; blocks: Block[] };
 
@@ -193,39 +165,13 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        id: "flows",
-        title: "Flows & wireframes",
+        id: "wireframes",
+        title: "Wireframes",
         blocks: [
           {
             type: "text",
             paragraphs: [
-              "Before any screen I mapped how a session moves. The core flow is short on purpose: one level, one set of words, and every mistake goes straight back into review.",
-            ],
-          },
-          {
-            type: "flow",
-            title: "First session",
-            steps: [
-              { label: "Pick a level", detail: "or take a short test" },
-              { label: "Flashcard", detail: "Space flips it · K: I know · N: I don’t know" },
-              { label: "Quiz", detail: "4 answers · keys 1–4" },
-              { label: "Review mistakes", detail: "words come back until learnt" },
-              { label: "Progress", detail: "XP, day streak, words per level" },
-            ],
-            loop: {
-              from: [1, 2],
-              to: 3,
-              label: "“I don’t know” and wrong answers go straight to review",
-            },
-          },
-          {
-            type: "flow",
-            title: "Coming back the next day",
-            tag: "Planned · needs the sign-in panel",
-            steps: [
-              { label: "Day streak", detail: "kept or reset" },
-              { label: "Review session", detail: "Free: 1 a day · Pro: no limit" },
-              { label: "Back to the level", detail: "new words in the same set" },
+              "Three key screens as low-fi wireframes. Each one answers a row of the findings table above.",
             ],
           },
           {
@@ -257,12 +203,12 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         id: "lexis",
-        title: "Lexis → Next Verse",
+        title: "Lexis: the thesis build",
         blocks: [
           {
             type: "text",
             paragraphs: [
-              "Lexis was the thesis build: a single-page app in React 19 with a PHP REST API and a MySQL database, deployed on the Jagiellonian University server. Close to 3,000 words across six CEFR levels (A1–C2) and topic categories.",
+              "A single-page app in React 19 with a PHP REST API and a MySQL database, deployed on the Jagiellonian University server. Close to 3,000 words across six CEFR levels (A1–C2) and topic categories.",
             ],
           },
           {
@@ -279,269 +225,67 @@ export const caseStudies: CaseStudy[] = [
             type: "gallery",
             images: [
               {
+                src: "/work/nextverse/lexis-flashcards.png",
+                width: 1201,
+                height: 910,
+                alt: "Lexis flashcard showing the word resign with its transcription",
+                caption: "Flashcards, B2 · Career",
+              },
+              {
                 src: "/work/nextverse/lexis-quiz.png",
                 width: 1128,
                 height: 841,
                 alt: "Lexis quiz asking for the Polish meaning of inflation, with four answers",
-                caption: "Lexis · quiz, B2 · Economy",
+                caption: "Quiz, B2 · Economy",
               },
               {
                 src: "/work/nextverse/lexis-dashboard.png",
                 width: 1130,
                 height: 838,
                 alt: "Lexis dashboard with XP, known words, quizzes and streak",
-                caption: "Lexis · dashboard",
+                caption: "Dashboard",
+              },
+              {
+                src: "/work/nextverse/lexis-categories.png",
+                width: 1131,
+                height: 1252,
+                alt: "Lexis level C1 view with a grid of topic categories",
+                caption: "Level C1 · categories",
               },
             ],
-          },
-          {
-            type: "text",
-            paragraphs: [
-              "Next Verse keeps the learning model and changes how it is presented. The same screens, before and after:",
-            ],
-          },
-          {
-            type: "compare",
-            title: "Landing page",
-            before: {
-              src: "/work/nextverse/lexis-landing.webp",
-              width: 1920,
-              height: 991,
-              alt: "Lexis landing page: Naucz się angielskiego skutecznie, with floating word cards",
-              caption: "Lexis",
-            },
-            after: {
-              src: "/work/nextverse.webp",
-              width: 2548,
-              height: 1320,
-              alt: "Next Verse landing page: Każde nowe słowo to kolejny wers, with a B1 level folder",
-              caption: "Next Verse",
-            },
-            pins: [
-              { n: 1, on: "before", x: 5, y: 24 },
-              { n: 1, on: "after", x: 3, y: 25 },
-              { n: 2, on: "before", x: 58, y: 16 },
-              { n: 2, on: "after", x: 51, y: 34 },
-              { n: 3, on: "after", x: 40, y: 89 },
-            ],
-            notes: [
-              "A generic promise (“learn English effectively”) became the brand idea: every new word is the next verse.",
-              "Floating sample words became a level folder with real B1 words and a direct way in: “Zacznij od B1”.",
-              "A line under the buttons says what is free (A1–B1, no card) before anyone signs up.",
-            ],
-          },
-          {
-            type: "compare",
-            title: "Levels",
-            before: {
-              src: "/work/nextverse/lexis-levels.webp",
-              width: 1920,
-              height: 1060,
-              alt: "Lexis level list: six collapsed rows from A1 Beginner to C2 Mastery with word counts",
-              caption: "Lexis",
-            },
-            after: {
-              src: "/work/nextverse/nv-levels.webp",
-              width: 1247,
-              height: 786,
-              alt: "Next Verse level cards A1, A2 and B1, each with three example words and a Free label",
-              caption: "Next Verse",
-            },
-            pins: [
-              { n: 1, on: "before", x: 82, y: 32 },
-              { n: 1, on: "after", x: 3, y: 76 },
-              { n: 2, on: "after", x: 17, y: 27 },
-              { n: 3, on: "after", x: 85, y: 41 },
-            ],
-            notes: [
-              "Collapsed rows with only a word count became open cards: three example words with translations before you click.",
-              "Free or Pro on every tab, so the plan is clear up front. B2–C2 are the paid core, since 85% of respondents are at B1–C2.",
-              "A colour ramp from orange (A1) to yellow (C2) makes the level readable at a glance; dark text on every level colour keeps 5.0–13.0:1 contrast.",
-            ],
-          },
-          {
-            type: "compare",
-            title: "Flashcard",
-            before: {
-              src: "/work/nextverse/lexis-flashcards.png",
-              width: 1201,
-              height: 910,
-              alt: "Lexis flashcard showing the word resign with its transcription and Znam / Nie znam buttons",
-              caption: "Lexis",
-            },
-            after: {
-              src: "/work/nextverse/nv-flashcard.webp",
-              width: 1280,
-              height: 1086,
-              alt: "Next Verse flashcard: deadline, B1 · Praca, 13 of 39, with Spacja, K and N keycaps",
-              caption: "Next Verse · landing demo",
-            },
-            pins: [
-              { n: 1, on: "before", x: 62, y: 39 },
-              { n: 1, on: "after", x: 10, y: 34 },
-              { n: 2, on: "after", x: 84, y: 40 },
-              { n: 3, on: "before", x: 20, y: 91 },
-              { n: 3, on: "after", x: 18, y: 74 },
-            ],
-            notes: [
-              "Level and category sit on the card (B1 · Praca), next to the position in the set (13 / 39).",
-              "The card looks like a paper index card, with the red rule of a real fiszka: the same paper metaphor as the level folders.",
-              "Shortcuts moved from a line of small text to keycaps right under the card: Spacja, K, N.",
-            ],
-          },
-          {
-            type: "note",
-            text: "Next Verse screens come from the live landing page at nextverse.pl. The learning panel itself is the next step on the roadmap.",
           },
         ],
       },
       {
-        id: "brand",
-        title: "Brand & design system",
+        id: "rebrand",
+        title: "Rebrand",
         blocks: [
           {
             type: "text",
             paragraphs: [
               "Turning the thesis into a product meant a new name. My first choice, Wordway, was too close to Wordwall, which has an EU trademark in the same category, so I dropped it before launch rather than after. Next Verse (nextverse.pl) passed the domain and trademark database checks.",
               "The idea: every new word is the next verse, and the road from A1 to C2 is a text the learner keeps writing. The logo is a stack of lines that get longer with each level, the last one in orange: “your next verse”.",
-              "The system has three layers: primitives (green, orange and cream scales), semantic tokens that components use, and the components themselves. Every component reads semantic tokens only, so light and dark are one switch.",
             ],
           },
           {
-            type: "tokens",
-            rows: [
-              {
-                token: "bg/canvas",
-                light: ["cream/50", "#FDFBEF"],
-                dark: ["green/900", "#142F2D"],
-              },
-              {
-                token: "bg/surface",
-                light: ["cream/0", "#FFFFFF"],
-                dark: ["green/800", "#1B413E"],
-              },
-              { token: "bg/brand", light: ["green/700", "#235451"], dark: ["cream/50", "#FDFBEF"] },
-              {
-                token: "bg/accent",
-                light: ["orange/500", "#EC5D3D"],
-                dark: ["orange/400", "#EF7358"],
-              },
-              {
-                token: "text/primary",
-                light: ["green/900", "#142F2D"],
-                dark: ["cream/50", "#FDFBEF"],
-              },
-              {
-                token: "text/secondary",
-                light: ["green/600", "#2D6C68"],
-                dark: ["green/200", "#B3DFDD"],
-              },
-              {
-                token: "text/accent",
-                light: ["orange/700", "#B53012"],
-                dark: ["orange/300", "#F39682"],
-              },
-              {
-                token: "text/success",
-                light: ["emerald/600", "#1F7A4C"],
-                dark: ["emerald/300", "#6FCF97"],
-              },
-              { token: "text/error", light: ["red/600", "#B4233C"], dark: ["red/300", "#FF8A9A"] },
-              {
-                token: "border/default",
-                light: ["cream/200", "#E9E3CB"],
-                dark: ["green/700", "#235451"],
-              },
-              {
-                token: "border/focus",
-                light: ["orange/500", "#EC5D3D"],
-                dark: ["orange/400", "#EF7358"],
-              },
-            ],
-          },
-          {
-            type: "ramp",
+            type: "swatches",
             items: [
-              { name: "lv/a1", hex: "#EC5D3D", label: "A1" },
-              { name: "lv/a2", hex: "#F27A43", label: "A2" },
-              { name: "lv/b1", hex: "#F7984B", label: "B1" },
-              { name: "lv/b2", hex: "#FBB453", label: "B2" },
-              { name: "lv/c1", hex: "#FDCB5C", label: "C1" },
-              { name: "lv/c2", hex: "#FFDF6B", label: "C2" },
-            ],
-            note: "Level ramp, from the orange of the logo to the yellow of the hero folders. Text on it is always ink #0D1F1E, 5.0–13.0:1.",
-          },
-          {
-            type: "typescale",
-            rows: [
-              { token: "Display/XL", size: "56/64", sample: "Kolejny wers", weight: 700 },
-              { token: "Heading/H1", size: "40/48", sample: "Twój poziom: B2", weight: 700 },
-              { token: "Heading/H2", size: "32/40", sample: "Dzisiejsza sesja", weight: 700 },
-              { token: "Heading/H3", size: "24/32", sample: "Powtórki błędów", weight: 700 },
-              { token: "Flashcard/Word", size: "44/52", sample: "serendipity", weight: 700 },
-              { token: "Title/L", size: "20/28", sample: "Znasz już 412 słów z B2", weight: 600 },
-              { token: "Body/L", size: "18/28", sample: "Słowo po słowie do biegłości." },
-              { token: "Body/M", size: "16/24", sample: "Każde nowe słowo to kolejny wers." },
-              { token: "Body/S", size: "14/20", sample: "Ostatnia sesja: wczoraj, 12 min" },
-              { token: "Label/M", size: "14/20", sample: "Zacznij za darmo", weight: 600 },
-              { token: "Label/S", size: "12/16", sample: "+20 XP · B2", mono: true },
-            ],
-          },
-          {
-            type: "spacing",
-            space: [4, 8, 12, 16, 24, 32, 48, 64, 96],
-            radii: [
-              { name: "sm", px: 6 },
-              { name: "md", px: 10 },
-              { name: "lg", px: 14 },
-              { name: "xl", px: 20 },
-              { name: "2xl", px: 28 },
-              { name: "full", px: 9999 },
-            ],
-            motion: ["fast 140 ms", "base 240 ms", "slow 420 ms", "0 ms with reduced motion"],
-          },
-          { type: "nvComponents" },
-          {
-            type: "image",
-            image: {
-              src: "/work/nextverse/figma-components-top.webp",
-              width: 2480,
-              height: 1560,
-              alt: "Figma component sets: Button with Primary, Secondary and Ghost variants in five states, Input in four states and Quiz option in six states",
-              caption: "Figma · component sets with Variant and State properties",
-            },
-          },
-          {
-            type: "link",
-            label: "Open the Figma file",
-            href: "https://www.figma.com/design/rWo1y86YNcCttrEpbHDviQ/Next-Verse-%E2%80%94-Design-System?node-id=5-2",
-            note: "Foundations and Components pages",
-          },
-          {
-            type: "gallery",
-            images: [
-              {
-                src: "/work/nextverse/nv-theme-light.webp",
-                width: 1280,
-                height: 800,
-                alt: "Next Verse Jedna sesja section in the light theme: cream background, dark flashcard panel",
-                caption: "Light theme",
-              },
-              {
-                src: "/work/nextverse/nv-theme-dark.webp",
-                width: 1280,
-                height: 800,
-                alt: "Next Verse Jedna sesja section in the dark theme",
-                caption: "Dark theme (default)",
-              },
+              { hex: "#235451", name: "Green", note: "Text and main buttons · 8.2:1 on cream" },
+              { hex: "#EC5D3D", name: "Orange", note: "XP, streaks, large headings only · 3.3:1" },
+              { hex: "#FDFBEF", name: "Cream", note: "Background" },
             ],
           },
           {
             type: "text",
             paragraphs: [
-              "Two kinds of band: ink bands (hero, levels, footer) stay dark in both themes, paper bands follow the switch in the header. Dark became the default in v2.",
-              "Tokens v1 (Figma, 10.12.2026) paired DM Serif Display with DM Sans. In v2 (code, 11.12.2026) I moved to Archivo, using its width axis for headings, with IBM Plex Mono for labels and transcriptions, and added the A1–C2 level ramp.",
+              "Type: Archivo for headings and text, IBM Plex Mono for labels and transcriptions. The tone speaks to adults: no mascots, progress shown in numbers.",
             ],
+          },
+          {
+            type: "link",
+            label: "Components in Figma",
+            href: "https://www.figma.com/design/rWo1y86YNcCttrEpbHDviQ/Next-Verse-%E2%80%94-Design-System?node-id=5-2",
+            note: "Buttons, inputs, quiz options, flashcards and level badges, with variants and states",
           },
         ],
       },
