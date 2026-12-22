@@ -118,7 +118,7 @@ export function SelectedWork() {
       <SectionHeading
         id="work-title"
         title="Selected work"
-        index="(01) · 2024 — 2026"
+        index="(01) · 2023 — 2026"
         size="xl"
         rule
         className="mb-12"
