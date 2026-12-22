@@ -38,11 +38,19 @@ function Perforations({ id }: { id: string }) {
   );
 }
 
-function Edge({ children, className = "" }: { children: ReactNode; className?: string }) {
+function Edge({
+  children,
+  className = "",
+  cols = "md:grid-cols-2",
+}: {
+  children: ReactNode;
+  className?: string;
+  cols?: string;
+}) {
   return (
     <div
       aria-hidden
-      className={`grid items-center gap-[18px] px-6 font-mono text-[11px] tracking-[0.14em] text-amber uppercase md:grid-cols-[4fr_5fr_5fr] ${className}`}
+      className={`grid items-center gap-[18px] px-6 font-mono text-[11px] tracking-[0.14em] text-amber uppercase ${cols} ${className}`}
     >
       {children}
     </div>
@@ -73,7 +81,7 @@ export function FilmStrip() {
 
       <Reveal>
         <div className="overflow-hidden rounded-[4px] bg-film">
-          <Edge className="pt-3">
+          <Edge className="pt-3" cols="md:grid-cols-[1fr_auto_1fr]">
             <span>Film 135</span>
             <span className="hidden items-center gap-3.5 md:flex">
               <svg width="150" height="10" className="block fill-amber opacity-90">
@@ -87,20 +95,11 @@ export function FilmStrip() {
           </Edge>
           <Perforations id="perf-top" />
 
-          <div className="grid gap-[18px] px-6 py-0.5 lg:grid-cols-[4fr_5fr_5fr]">
-            {/* 01 — portrait: Roksana's posterized portrait (toned down to sit with the film frames), cropped from the bottom */}
-            <div className="film-frame relative aspect-[3/4] overflow-hidden rounded-[3px] [--dust-pos:-120px_-80px] lg:aspect-auto lg:h-[580px]">
-              <div
-                role="img"
-                aria-label="Posterized portrait of Roksana Skiba in headphones, against a cloudy sky and a green hill"
-                className="absolute inset-0 bg-[url(/about/portrait.webp)] bg-cover bg-bottom bg-no-repeat"
-              />
-            </div>
-
-            {/* 02 — about */}
+          <div className="grid gap-[18px] px-6 py-0.5 lg:grid-cols-2">
+            {/* 01 — about */}
             <div className={`${frame} [--dust-pos:-560px_-420px]`}>
               <div className="flex justify-between">
-                <MonoLabel>02 — About</MonoLabel>
+                <MonoLabel>01 — About</MonoLabel>
                 <MonoLabel>Cracow, PL</MonoLabel>
               </div>
               <h3 className="mt-7 display text-[clamp(4.5rem,7.8vw,7rem)] leading-[0.875] text-accent">
@@ -123,10 +122,10 @@ export function FilmStrip() {
               </dl>
             </div>
 
-            {/* 03 — details */}
+            {/* 02 — details */}
             <div className={`${frame} [--dust-pos:-820px_-760px]`}>
               <div className="flex justify-between">
-                <MonoLabel>03 — Details</MonoLabel>
+                <MonoLabel>02 — Details</MonoLabel>
                 <MonoLabel>Portfolio {site.copyrightYear}</MonoLabel>
               </div>
               <p className="mt-7 text-xl leading-[1.2] font-medium uppercase">
@@ -164,8 +163,7 @@ export function FilmStrip() {
           <Edge className="pb-3">
             {[
               ["01", "→ 01A"],
-              ["02", "→ 02A"],
-              ["03", "→ 03A   ·   100"],
+              ["02", "→ 02A   ·   100"],
             ].map(([n, tail], i) => (
               <span
                 key={n}
