@@ -1,5 +1,16 @@
 import Image from "next/image";
 import type { Block, Img } from "@/content/case-studies";
+import {
+  Compare,
+  Flow,
+  LinkOut,
+  Ramp,
+  Spacing,
+  Tokens,
+  TypeScale,
+  Wireframes,
+} from "@/components/case-study/NvBlocks";
+import { NvComponentBoard } from "@/components/case-study/NvComponentBoard";
 
 function Figure({ image, frame = "plain" }: { image: Img; frame?: "browser" | "plain" }) {
   const tall = image.height > image.width;
@@ -231,5 +242,24 @@ export function BlockView({ block }: { block: Block }) {
           {block.text}
         </p>
       );
+
+    case "link":
+      return <LinkOut block={block} />;
+    case "flow":
+      return <Flow block={block} />;
+    case "wireframes":
+      return <Wireframes block={block} />;
+    case "compare":
+      return <Compare block={block} />;
+    case "tokens":
+      return <Tokens block={block} />;
+    case "ramp":
+      return <Ramp block={block} />;
+    case "typescale":
+      return <TypeScale block={block} />;
+    case "spacing":
+      return <Spacing block={block} />;
+    case "nvComponents":
+      return <NvComponentBoard />;
   }
 }
