@@ -35,6 +35,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const links = [
     project.links.live ? { label: "Live site", href: project.links.live } : null,
     project.links.github ? { label: "GitHub", href: project.links.github } : null,
+    ...(project.links.extra ?? []),
   ].filter((l): l is { label: string; href: string } => l !== null);
 
   return (
