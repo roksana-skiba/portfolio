@@ -237,9 +237,9 @@ export const caseStudies: CaseStudy[] = [
             type: "image",
             frame: "browser",
             image: {
-              src: "/work/nextverse.png",
-              width: 954,
-              height: 491,
+              src: "/work/nextverse.webp",
+              width: 2548,
+              height: 1320,
               alt: "Next Verse landing page: Każde nowe słowo to kolejny wers",
               caption: "nextverse.pl, landing page",
             },
