@@ -266,7 +266,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "robotico",
     eyebrow: "Case study · 2024",
     intro:
-      "Robotico, a robotics startup from Gdańsk Tech, asked me to fix one bug: their website showed up sideways on phones. After the fix they offered me a collaboration, and I used it to rebrand the company and build the site again from scratch, with a large set of 3D graphics made in Blender.",
+      "Robotico, a robotics startup from Gdańsk University of Technology (Politechnika Gdańska), asked me to fix one bug: their website showed up sideways on phones. After I fixed it, they offered me a collaboration, and I used it to rebrand the company and build the site again from scratch, with a large set of 3D graphics made in Blender.",
     meta: [
       { label: "Role", value: "Rebrand, web design and development, 3D graphics, server" },
       { label: "Timeline", value: "08.2024 — 11.2024" },
@@ -307,7 +307,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "text",
             paragraphs: [
-              "After the fix Robotico offered me a collaboration. During it I developed a complete rebrand for the company and, instead of patching the old site, started the website again from scratch.",
+              "After I fixed it, Robotico offered me a collaboration. During it I developed a complete rebrand for the company and, instead of patching the old site, started the website again from scratch.",
             ],
           },
           {

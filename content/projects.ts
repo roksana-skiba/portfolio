@@ -27,7 +27,7 @@ export type Project = {
   imagePosition?: string;
   /** "contain" shows the whole image (on imageBg) instead of cropping it. */
   imageFit?: "cover" | "contain";
-  links: { live?: string; github?: string };
+  links: { live?: string; github?: string; extra?: { label: string; href: string }[] };
   caseStudy: boolean;
   featured: boolean;
 };
@@ -51,7 +51,11 @@ export const projects: Project[] = [
     },
     imageBg: "#1F3B34",
     imagePosition: "left top",
-    links: { live: "https://nextverse.pl", github: "https://github.com/roksana-skiba/nextverse" },
+    links: {
+      live: "https://nextverse.pl",
+      github: "https://github.com/roksana-skiba/nextverse",
+      extra: [{ label: "Lexis (old version)", href: "https://jawor.wzks.uj.edu.pl/~23_skiba/lexis" }],
+    },
     caseStudy: true,
     featured: true,
   },
@@ -114,7 +118,6 @@ export const projects: Project[] = [
       alt: "Portfolio cover: Roksana Skiba, PORTFOLIO, in white on black film grain",
     },
     imageBg: "#141414",
-    imageFit: "contain",
     links: { github: "https://github.com/roksana-skiba/portfolio" },
     caseStudy: false,
     featured: false,
