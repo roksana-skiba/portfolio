@@ -23,7 +23,18 @@ export type Block =
   | { type: "code"; label: string; code: string }
   | { type: "swatches"; items: { hex: string; name: string; note: string }[] }
   | { type: "cards"; items: { title: string; lines: string[] }[] }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  | { type: "link"; label: string; href: string; note?: string }
+  | {
+      type: "wireframes";
+      items: {
+        screen: "flashcard" | "quiz" | "dashboard";
+        title: string;
+        finding: string;
+        decision: string;
+      }[];
+      caption: string;
+    };
 
 export type Section = { id: string; title: string; blocks: Block[] };
 
@@ -154,6 +165,43 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
+        id: "wireframes",
+        title: "Wireframes",
+        blocks: [
+          {
+            type: "text",
+            paragraphs: [
+              "Three key screens as low-fi wireframes. Each one answers a row of the findings table above.",
+            ],
+          },
+          {
+            type: "wireframes",
+            items: [
+              {
+                screen: "flashcard",
+                title: "Flashcard",
+                finding: "46% want wrong answers repeated",
+                decision: "“I don’t know” (N) adds the word to review at once, no extra step",
+              },
+              {
+                screen: "quiz",
+                title: "Quiz",
+                finding: "Quizzes (29%) and review (24%) rated most helpful",
+                decision:
+                  "A second mode next to flashcards; a wrong answer joins the same review list",
+              },
+              {
+                screen: "dashboard",
+                title: "Dashboard",
+                finding: "Over half rate current apps as only average",
+                decision: "Progress in numbers: words known per level, XP and streak, no mascot",
+              },
+            ],
+            caption: "Low-fi wireframes, redrawn in 2026 for this case study from the Lexis build.",
+          },
+        ],
+      },
+      {
         id: "lexis",
         title: "Lexis: the thesis build",
         blocks: [
@@ -230,19 +278,14 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "text",
             paragraphs: [
-              "Type: DM Serif Display for headings, DM Sans for text. The tone speaks to adults: no mascots, progress shown in numbers.",
+              "Type: Archivo for headings and text, IBM Plex Mono for labels and transcriptions. The tone speaks to adults: no mascots, progress shown in numbers.",
             ],
           },
           {
-            type: "image",
-            frame: "browser",
-            image: {
-              src: "/work/nextverse.webp",
-              width: 2548,
-              height: 1320,
-              alt: "Next Verse landing page: Każde nowe słowo to kolejny wers",
-              caption: "nextverse.pl, landing page",
-            },
+            type: "link",
+            label: "Components in Figma",
+            href: "https://www.figma.com/design/rWo1y86YNcCttrEpbHDviQ/Next-Verse-%E2%80%94-Design-System?node-id=5-2",
+            note: "Buttons, inputs, quiz options, flashcards and level badges, with variants and states",
           },
         ],
       },
