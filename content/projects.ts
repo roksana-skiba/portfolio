@@ -44,9 +44,9 @@ export const projects: Project[] = [
     stack: "React · Supabase · Cloudflare",
     year: "2025–2026",
     image: {
-      src: "/work/nextverse.png",
-      width: 954,
-      height: 491,
+      src: "/work/nextverse.webp",
+      width: 2548,
+      height: 1320,
       alt: "nextVerse landing page",
     },
     imageBg: "#1F3B34",
